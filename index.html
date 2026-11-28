@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF9FF">
+<title>Avtaar: Wear your avatar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="intro" aria-hidden="true"><div><div class="word"><span style="--i:0">A</span><span style="--i:1">v</span><span style="--i:2">t</span><span style="--i:3">a</span><span style="--i:4">a</span><span style="--i:5">r</span></div><div class="sw2"><svg viewBox="0 0 320 6"><path d="M0 3H320" stroke="#C6A15B" stroke-width="1.5" stroke-dasharray="7 6" fill="none"/></svg></div><p>Wear your avatar.</p></div><button id="skip">Skip</button></div>
+<header><div class="wrap bar"><a class="logo" href="#home">Avtaar</a>
+<nav id="nav"><a href="#home">Intro</a><a href="#collection">Collection</a><a href="#studio">Design studio</a><a href="#faq">FAQ</a></nav>
+<button class="cart" id="cartBtn">Cart <b id="cartN">0</b></button></div></header>
+<main>
+<section class="view" id="home"><div class="wrap">
+<div class="hero"><div><h1>Wear your avatar.</h1><p>Design a tee, shirt, polo, hoodie or a matching set. Pick the cloth, add your art, and spin it around in 3D before it is printed.</p>
+<div class="cta"><a class="btn" href="#studio">Start designing</a><a class="btn ghost" href="#collection">Browse collection</a></div></div>
+<div class="tiles" id="tiles"></div></div>
+<div class="feat">
+<div style="background:var(--ink);color:#F6F4F9"><h3>See it in 3D</h3><p>Drag to rotate your finished piece, front and back, on the exact colour and cloth.</p></div>
+<div style="background:var(--cor);color:var(--ink)"><h3>Pick your cloth</h3><p>Solid, checked, striped, denim, polka dot or piqué knit, in any colour you can mix.</p></div>
+<div style="background:var(--lil);color:var(--ink)"><h3>Matching sets</h3><p>Top and bottom in one design, with 10% off and separate sizes for each.</p></div></div>
+<h2>Three steps, one proof</h2>
+<div class="steps"><div><h3>Design</h3><p>Choose a garment, fabric and colour, then place your text or sticker inside the print area.</p></div><div><h3>Preview</h3><p>Check it in 2D and 3D. We flag low contrast and oversized prints before you order.</p></div><div><h3>Delivered</h3><p>You approve a proof, we print with your chosen method, and ship it to your door.</p></div></div>
+</div></section>
+
+<section class="view" id="collection" hidden><div class="wrap">
+<h2>Single pieces</h2><p class="mut">Pick a starting point. Everything can be changed in the studio.</p><div class="grid" id="gSingle"></div>
+<h2>Matching sets</h2><p class="mut">Two pieces, one design, 10% off.</p><div class="grid" id="gSets"></div>
+</div></section>
+
+<section class="view" id="studio" hidden><div class="wrap">
+<h2>Design studio</h2>
+<div class="tabs"><button data-a="tab" data-v="single" id="tS">Single piece</button><button data-a="tab" data-v="set" id="tP">Set / pair</button></div>
+<div class="studio">
+<div class="panel">
+<div class="pt" id="pt"></div>
+<div id="pStyle"><div id="stSingle"><h4>Garment</h4><div class="chips" id="cG"></div></div>
+<div id="stSet"><h4>Set</h4><select id="setSel"></select></div>
+<h4>Fit</h4><div class="chips" id="cFit"></div></div>
+<div id="pFab"><div id="tgtW"><h4>Editing</h4><div class="chips" id="cTgt"></div></div>
+<h4>Fabric</h4><div class="chips" id="cFab"></div>
+<h4>Colour</h4><div class="chips" id="cCol"></div></div>
+<div id="pArt"><h4>Text</h4><input type="text" id="txt" value="Avtaar" maxlength="18" aria-label="Print text">
+<h4>Print colour</h4><div class="chips" id="cInk"></div>
+<h4>Sticker</h4><div class="chips" id="cStk"></div>
+<h4>Size</h4><input type="range" id="scale" min="60" max="160" value="100" aria-label="Print size">
+<h4>Position</h4><input type="range" id="ypos" min="-30" max="60" value="0" aria-label="Print position">
+<div id="syncW"><h4>Bottom</h4><label><input type="checkbox" id="sync" checked> Repeat the design on the bottom</label></div></div>
+<div id="pPrint"><h4>Print method</h4><div class="chips" id="cM"></div><p class="mut" id="mD" style="font-size:12.5px;margin-top:8px"></p>
+<h4>Print on</h4><div class="chips" id="cSide"></div></div>
+</div>
+
+<div class="stage">
+<div class="top"><div class="chips" id="cMode"></div></div>
+<div id="three"></div><div id="two" hidden></div>
+<p class="hint" id="hint">Drag to rotate. It spins when idle.</p><div id="warns"></div>
+</div>
+
+<div class="panel"><h4>Sizes</h4><div class="sizes" id="sz"></div>
+<div id="szBW"><h4>Bottom sizes</h4><div class="sizes" id="szB"></div></div>
+<h4>Price</h4><div id="bill"></div>
+<button class="btn cor" id="add" style="width:100%;margin-top:14px">Add to cart</button>
+<p class="mut" style="font-size:12.5px;margin-top:10px">A human-checked proof is sent before anything is printed.</p></div>
+</div></div></section>
+
+<section class="view" id="faq" hidden><div class="wrap" style="max-width:860px"><h2>Questions</h2>
+<details><summary>What file can I upload?</summary><p>PNG, JPG or SVG at 150 DPI or more at print size. 300 DPI is best. Upload connects in the full app.</p></details>
+<details><summary>Which print method should I pick?</summary><p>DTF suits full-colour art. Screen print suits bulk runs and flat colours. Embroidery suits logos and text. Vinyl suits names and numbers.</p></details>
+<details><summary>How do sets work?</summary><p>Choose a set, style the top and bottom separately, and optionally repeat the design on both. Sets get 10% off automatically.</p></details>
+<details><summary>Are there bulk discounts?</summary><p>Yes. 5% from 5 pieces, 10% from 10 and 15% from 25.</p></details>
+<details><summary>Do I see a proof first?</summary><p>Yes. Every order gets a proof for approval before production starts.</p></details>
+<details><summary>Can the cloth patterns be printed on?</summary><p>Yes. Checked, striped, denim, dotted and knit cloths all take prints. We warn you when the print colour clashes with the cloth.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">Avtaar. Wear your avatar. Prototype build: payments, accounts and file upload connect in the full app.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body></html>
